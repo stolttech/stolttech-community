@@ -1,8 +1,33 @@
-# STOLTTECH Community Edition · 0.2 preview
+# STOLTTECH Community Edition · 0.2
 
-**Which lights are on? Which windows are open? Which batteries need attention?** One read-only Home Assistant view, built with Markdown cards. No HACS, account with STOLTTECH or custom theme required. For the full anthracite and turquoise style, install card-mod via HACS and reload the browser. Without it, cards inherit your theme. The optional footer links to my commercial shop [STOLTTECH](https://stolttech.de/). Remove the final Markdown card from the second stack to hide it.
+**[Deutsch herunterladen](dashboard-de.yaml) · [Get the English YAML](dashboard-en.yaml)**
+
+Welche Lampen sind noch an? Welche Batterie braucht Aufmerksamkeit? Die kostenlose Übersicht zeigt auch, wenn ein Sensor keinen Wert liefert. Die YAML-Datei funktioniert ohne Kauf und ohne STOLTTECH-Konto.
+
+Check lights, open contacts and low batteries at a glance. Missing readings are listed separately. No purchase or STOLTTECH account required.
+
+![Community Edition in Home Assistant with card-mod, showing lights and a low battery](https://github.com/user-attachments/assets/26a8128a-bb4c-462e-b9db-17f3f727f5b7)
+
+*Demo mit card-mod · Without card-mod the cards inherit your theme.*
+
+## Dashboard-Konfigurator · Dashboard Studio
+
+**[Designs im Browser ausprobieren · Try the interactive preview](https://stolttech.de/)**
+
+Wechsle im Shop zwischen Desktop, Tablet und Smartphone und teste die Designs mit Beispielwerten. Beim Kauf eines Premium-Designs erhältst du den **Konfigurator Dashboard-Studio**. Dort wählst du Karten aus, ordnest deine Geräte zu und exportierst YAML für Home Assistant. Die kostenlose Community Edition oben ist eine eigenständige Vorlage ohne Studio.
+
+Preview designs with sample data on desktop, tablet or phone. Paid designs include **Dashboard Studio**, a visual configurator for choosing cards, mapping your devices and exporting Home Assistant YAML. The free Community Edition is a separate template and does not include Studio.
+
+<details>
+<summary>Black &amp; Gold · Shop-Vorschau / Premium preview</summary>
+
+![Black and Gold simulated desktop preview with device selectors](https://github.com/user-attachments/assets/c69f65e1-b7cf-4a24-a2ed-bc4847c8a4f3)
+
+</details>
 
 ## Install
+
+For anthracite cards and turquoise highlights, install card-mod via HACS and reload the browser. The last Markdown card in the second stack links to our shop. Remove it to hide the link.
 
 1. Under Settings → Dashboards, create an empty dashboard from scratch. Keep it admin-only while testing.
 2. Open that new dashboard, edit it and choose Raw configuration editor from the menu. Replace only the new dashboard’s contents with [dashboard-en.yaml](dashboard-en.yaml). Save.
