@@ -1,0 +1,226 @@
+title: STOLTTECH Community
+views:
+- title: Zuhause
+  path: home
+  icon: mdi:home-outline
+  type: masonry
+  cards:
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      content: '**◈　STOLTTECH**　 /　 COMMUNITY EDITION
+
+
+        # {{  ''Guten Morgen'' if now().hour < 12 else ''Guten Tag'' if now().hour < 18 else ''Guten Abend'' }}
+
+
+        Zuhause　·　{{ now().strftime(''%d.%m.%Y　 /　%H:%M'') }}'
+      card_mod:
+        style:
+          .: "ha-card {\n  background: linear-gradient(115deg,#183638,#182427 75%);\n  --primary-text-color: #edf6f6;\n  --secondary-text-color: #b6c8cb;\n  --primary-color: #5ae1ce;\n  --mdc-theme-primary: #5ae1ce;\n  color: #edf6f6;\n  border: 1px solid #35454a;\n  border-radius: 20px;\n  padding: 6px 9px;\n  box-shadow: 0 6px 16px #0002;\n}\n"
+          ha-markdown $: 'h1, h2 { font-weight: 300 !important; letter-spacing: .02em; }
+
+            h2 { font-size: 20px !important; }
+
+            ha-icon, strong, a { color: #64e1d0 !important; }
+
+            strong { font-weight: 500; letter-spacing: .06em; }
+
+            li p { margin: 0 !important; }
+
+            li { padding: 5px 0; color: #cad9dc; }
+
+            li::marker { color: #64e1d0; }
+
+            a { text-decoration: none; }'
+    - type: markdown
+      content: '## <ha-icon icon="mdi:lightbulb-outline"></ha-icon> Beleuchtung
+
+        {% set items = states.light | list %}
+
+        {% set ns = namespace(hits=[], missing=[]) %}
+
+        {% for e in items %}
+
+        {% if e.state == ''on'' %}{% set ns.hits = ns.hits + [e] %}
+
+        {% elif e.state not in [''on'',''off''] %}{% set ns.missing = ns.missing + [e] %}
+
+        {% endif %}
+
+        {% endfor %}
+
+        {% if items | length == 0 %}
+
+        Keine passenden Entitäten gefunden.
+
+        {% else %}
+
+        **{{ ns.hits | length }} eingeschaltet**　 /　{{ items | length }} erfasst
+
+        {% for e in ns.hits %}
+
+        - {{ e.name }}
+
+        {% endfor %}
+
+        {% if ns.missing %}
+
+        **Ohne Messwert** · {{ ns.missing | map(attribute=''name'') | join('', '') }}
+
+        {% endif %}
+
+        {% endif %}'
+      card_mod:
+        style:
+          .: "ha-card {\n  background: #1b2328;\n  --primary-text-color: #edf6f6;\n  --secondary-text-color: #b6c8cb;\n  --primary-color: #5ae1ce;\n  --mdc-theme-primary: #5ae1ce;\n  color: #edf6f6;\n  border: 1px solid #35454a;\n  border-radius: 20px;\n  padding: 6px 9px;\n  box-shadow: 0 6px 16px #0002;\n}\n"
+          ha-markdown $: 'h1, h2 { font-weight: 300 !important; letter-spacing: .02em; }
+
+            h2 { font-size: 20px !important; }
+
+            ha-icon, strong, a { color: #64e1d0 !important; }
+
+            strong { font-weight: 500; letter-spacing: .06em; }
+
+            li p { margin: 0 !important; }
+
+            li { padding: 5px 0; color: #cad9dc; }
+
+            li::marker { color: #64e1d0; }
+
+            a { text-decoration: none; }'
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      content: '## <ha-icon icon="mdi:window-open-variant"></ha-icon> Fenster & Türen
+
+        {% set items = states.binary_sensor | selectattr(''attributes.device_class'',''defined'') | selectattr(''attributes.device_class'',''in'',[''window'',''door'',''opening'',''garage_door'']) | list %}
+
+        {% set ns = namespace(hits=[], missing=[]) %}
+
+        {% for e in items %}
+
+        {% if e.state == ''on'' %}{% set ns.hits = ns.hits + [e] %}
+
+        {% elif e.state not in [''on'',''off''] %}{% set ns.missing = ns.missing + [e] %}
+
+        {% endif %}
+
+        {% endfor %}
+
+        {% if items | length == 0 %}
+
+        Keine passenden Entitäten gefunden.
+
+        {% else %}
+
+        **{{ ns.hits | length }} offen**　 /　{{ items | length }} erfasst
+
+        {% for e in ns.hits %}
+
+        - {{ e.name }}
+
+        {% endfor %}
+
+        {% if ns.missing %}
+
+        **Ohne Messwert** · {{ ns.missing | map(attribute=''name'') | join('', '') }}
+
+        {% endif %}
+
+        {% endif %}'
+      card_mod:
+        style:
+          .: "ha-card {\n  background: #1b2328;\n  --primary-text-color: #edf6f6;\n  --secondary-text-color: #b6c8cb;\n  --primary-color: #5ae1ce;\n  --mdc-theme-primary: #5ae1ce;\n  color: #edf6f6;\n  border: 1px solid #35454a;\n  border-radius: 20px;\n  padding: 6px 9px;\n  box-shadow: 0 6px 16px #0002;\n}\n"
+          ha-markdown $: 'h1, h2 { font-weight: 300 !important; letter-spacing: .02em; }
+
+            h2 { font-size: 20px !important; }
+
+            ha-icon, strong, a { color: #64e1d0 !important; }
+
+            strong { font-weight: 500; letter-spacing: .06em; }
+
+            li p { margin: 0 !important; }
+
+            li { padding: 5px 0; color: #cad9dc; }
+
+            li::marker { color: #64e1d0; }
+
+            a { text-decoration: none; }'
+    - type: markdown
+      content: '## <ha-icon icon="mdi:battery-outline"></ha-icon> Batterien
+
+        {% set items = states.sensor | selectattr(''attributes.device_class'',''defined'') | selectattr(''attributes.device_class'',''eq'',''battery'') | selectattr(''attributes.unit_of_measurement'',''defined'') | selectattr(''attributes.unit_of_measurement'',''eq'',''%'') | list %}
+
+        {% set ns = namespace(hits=[], missing=[]) %}
+
+        {% for e in items %}
+
+        {% if is_number(e.state) and (e.state | float(100)) < 20 %}{% set ns.hits = ns.hits + [e] %}
+
+        {% elif not is_number(e.state) %}{% set ns.missing = ns.missing + [e] %}
+
+        {% endif %}
+
+        {% endfor %}
+
+        {% if items | length == 0 %}
+
+        Keine passenden Entitäten gefunden.
+
+        {% else %}
+
+        **{{ ns.hits | length }} unter 20 %**　 /　{{ items | length }} erfasst
+
+        {% for e in ns.hits %}
+
+        - {{ e.name }} · {{ e.state }} %
+
+        {% endfor %}
+
+        {% if ns.missing %}
+
+        **Ohne Messwert** · {{ ns.missing | map(attribute=''name'') | join('', '') }}
+
+        {% endif %}
+
+        {% endif %}'
+      card_mod:
+        style:
+          .: "ha-card {\n  background: #1b2328;\n  --primary-text-color: #edf6f6;\n  --secondary-text-color: #b6c8cb;\n  --primary-color: #5ae1ce;\n  --mdc-theme-primary: #5ae1ce;\n  color: #edf6f6;\n  border: 1px solid #35454a;\n  border-radius: 20px;\n  padding: 6px 9px;\n  box-shadow: 0 6px 16px #0002;\n}\n"
+          ha-markdown $: 'h1, h2 { font-weight: 300 !important; letter-spacing: .02em; }
+
+            h2 { font-size: 20px !important; }
+
+            ha-icon, strong, a { color: #64e1d0 !important; }
+
+            strong { font-weight: 500; letter-spacing: .06em; }
+
+            li p { margin: 0 !important; }
+
+            li { padding: 5px 0; color: #cad9dc; }
+
+            li::marker { color: #64e1d0; }
+
+            a { text-decoration: none; }'
+    - type: markdown
+      content: '**STOLTTECH**　 /　[Premium Designs ↗](https://stolttech.de/)'
+      card_mod:
+        style:
+          .: "ha-card {\n  background: #1b2328;\n  --primary-text-color: #edf6f6;\n  --secondary-text-color: #b6c8cb;\n  --primary-color: #5ae1ce;\n  --mdc-theme-primary: #5ae1ce;\n  color: #edf6f6;\n  border: 1px solid #35454a;\n  border-radius: 20px;\n  padding: 6px 9px;\n  box-shadow: 0 6px 16px #0002;\n}\n"
+          ha-markdown $: 'h1, h2 { font-weight: 300 !important; letter-spacing: .02em; }
+
+            h2 { font-size: 20px !important; }
+
+            ha-icon, strong, a { color: #64e1d0 !important; }
+
+            strong { font-weight: 500; letter-spacing: .06em; }
+
+            li p { margin: 0 !important; }
+
+            li { padding: 5px 0; color: #cad9dc; }
+
+            li::marker { color: #64e1d0; }
+
+            a { text-decoration: none; }'
+  background: 'radial-gradient(ellipse at 15% 0%, #173638 0%, #101619 50%, #0d1114 100%)'
