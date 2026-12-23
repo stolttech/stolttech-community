@@ -1,3 +1,5 @@
+<img src="https://github.com/user-attachments/assets/1fe702bb-df97-4c70-8eee-4775a44b85b0" width="72" alt="STOLTTECH" />
+
 # STOLTTECH Community Edition · 0.2
 
 **[Deutsch herunterladen](dashboard-de.yaml) · [Get the English YAML](dashboard-en.yaml)**
